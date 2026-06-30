@@ -24,6 +24,16 @@
   --cleanon-secondary-rgb: 22, 34, 59;
 }
 
+/* The template hardcoded this gradient's RGB values directly (not as
+   a var()), so changing --cleanon-black above doesn't touch it. This
+   is the dark overlay on the "Contact Us" / "Services" / "Order"
+   page-header banners — overriding it here keeps it tied to the same
+   brand navy instead of the original dark green. */
+.page-header__bg::before {
+  background: linear-gradient(90deg, rgba(var(--cleanon-black-rgb), 0.93) 0%, rgba(var(--cleanon-black-rgb), 0.80) 60%, rgba(var(--cleanon-black-rgb), 0) 80%);
+}
+
+
 
 
 /* The template's contact-page__input-box rule only targeted
